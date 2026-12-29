@@ -2,40 +2,207 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Editorial Broadsheet Color System — inspired by warm newsprint & Night Edition */
+:root {
+  --paper: #f0e8dd;
+  --paper-elevated: #e8dfd3;
+  --paper-main: #d9d0c4;
+  --ink: #26211c;
+  --ink-secondary: #433a31;
+  --ink-muted: #62564b;
+  --rule: #c9bfb1;
+  --rule-strong: #96897a;
+  --accent: #c87f4d;
+  --accent-text: #914b26;
+  --accent-soft: #edb58b;
+  --surface-invert: #26211c;
+  --ink-invert: #f0e8dd;
+}
+
+.dark {
+  --paper: #161410;
+  --paper-elevated: #1d1a15;
+  --paper-main: #24201a;
+  --ink: #ece3d7;
+  --ink-secondary: #c6b8a7;
+  --ink-muted: #a39584;
+  --rule: #2f2a23;
+  --rule-strong: #4d443a;
+  --accent: #d38a57;
+  --accent-text: #d38a57;
+  --accent-soft: #9a522a;
+  --surface-invert: #ece3d7;
+  --ink-invert: #161410;
+}
+
 @theme inline {
+  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
   --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: var(--paper);
+  --color-paper-elevated: var(--paper-elevated);
+  --color-paper-main: var(--paper-main);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-surface-invert: var(--surface-invert);
+  --color-ink-invert: var(--ink-invert);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    background-color: var(--paper);
+    color: var(--ink);
+    scroll-padding-top: 4.5rem;
+    text-rendering: optimizeLegibility;
   }
 
   body {
-    @apply bg-zinc-50 text-zinc-900 font-sans antialiased transition-colors duration-200 dark:bg-zinc-950 dark:text-zinc-100;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
-    @apply bg-emerald-500/20 text-emerald-900 dark:bg-emerald-400/25 dark:text-emerald-100;
+    background-color: color-mix(in oklab, var(--accent) 32%, transparent);
+    color: var(--ink);
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-emerald-500;
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
   }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(161, 161, 170, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(161, 161, 170, 0.14) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Tactile fine newsprint texture overlay (zero network, ultra lightweight) */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
-.dark .hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+.dark .paper-grain {
+  opacity: 0.045;
+}
+
+/* Underlined editorial nav / link sweep */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Subtle horizontal radar sweep for Pluvia mockup */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 9s linear infinite;
+}
+
+/* Gentle vertical scan line for Warehouse barcode mockup */
+@keyframes barcode-scan {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(42px);
+    opacity: 1;
+  }
+}
+
+.animate-barcode-scan {
+  animation: barcode-scan 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-sweep,
+  .animate-barcode-scan {
+    animation: none;
+  }
+}
+
+/* Hide default cursor only when custom fine-pointer cursor is active */
+@media (pointer: fine) and (hover: hover) {
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+  html.has-custom-cursor {
+    cursor: none;
+  }
+}
+
+/* Minimal warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Lenis smooth scroll base classes */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }

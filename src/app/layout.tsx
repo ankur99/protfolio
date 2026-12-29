@@ -1,6 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { MotionProvider } from "@/components/MotionProvider";
 import "./globals.css";
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,14 +25,15 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ankur Choudhury — Frontend Developer",
+    default: "Ankur Choudhury — Frontend & UI Developer",
     template: "%s | Ankur Choudhury",
   },
   description:
-    "Frontend Developer with 5+ years of experience building fast, scalable React, Next.js, and TypeScript applications across E-commerce, Renewable Energy, and LegalTech.",
+    "Frontend & UI Developer with 5+ years of experience building fast, scalable React, Next.js, and TypeScript applications across E-commerce, Renewable Energy, and LegalTech.",
   keywords: [
     "Ankur Choudhury",
     "Frontend Developer",
+    "UI Developer",
     "Senior Software Developer",
     "React",
     "Next.js",
@@ -37,16 +47,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    title: "Ankur Choudhury — Frontend Developer",
+    title: "Ankur Choudhury — Frontend & UI Developer",
     description:
-      "Frontend Developer building fast, scalable React & Next.js apps. 5+ years across E-commerce, Renewable Energy, and LegalTech.",
+      "Frontend & UI Developer building fast, scalable React & Next.js apps. 5+ years across E-commerce, Renewable Energy, and LegalTech.",
     siteName: "Ankur Choudhury",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ankur Choudhury — Frontend Developer",
+    title: "Ankur Choudhury — Frontend & UI Developer",
     description:
-      "Frontend Developer building fast, scalable React & Next.js apps.",
+      "Frontend & UI Developer building fast, scalable React & Next.js apps.",
   },
   robots: {
     index: true,
@@ -56,8 +66,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#f0e8dd" },
+    { media: "(prefers-color-scheme: dark)", color: "#161410" },
   ],
 };
 
@@ -66,13 +76,13 @@ const themeInitScript = `
   try {
     var stored = localStorage.getItem('theme');
     var root = document.documentElement;
-    if (stored === 'light') {
-      root.classList.remove('dark');
-    } else {
+    if (stored === 'dark') {
       root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
     }
   } catch (e) {
-    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('dark');
   }
 })();
 `;
@@ -85,14 +95,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${instrumentSerif.variable} ${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-screen flex flex-col overflow-x-clip">
-        {children}
+      <body className="flex min-h-screen flex-col overflow-x-clip bg-paper text-ink">
+        <div aria-hidden="true" className="paper-grain" />
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

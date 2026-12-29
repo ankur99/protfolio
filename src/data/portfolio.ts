@@ -34,10 +34,13 @@ export interface Project {
   id: string;
   title: string;
   company: string;
+  role: string;
   description: string;
   categories: Exclude<ProjectCategory, "All">[];
   tags: string[];
   links?: ProjectLink[];
+  image: string;
+  imageAlt: string;
   highlight?: string;
   featured?: boolean;
 }
@@ -153,99 +156,56 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 export const PROJECTS: Project[] = [
   {
     id: "pluvia-ai",
-    title: "Pluvia.ai Landing Page & Weather Radar Dashboard",
+    title: "Pluvia.ai",
     company: "Shuru Tech",
+    role: "Senior Frontend Developer",
     description:
-      "Real-time MapTiler rain radar with interactive forecast animations, step-by-step boundary alert creation wizard with geometry/self-intersection validation, WorkOS RBAC user management, and fast responsive landing page.",
+      "Weather radar dashboard built with MapTiler for real-time rain radar imagery and interactive forecast animations, step-by-step boundary alert wizard with geometry/self-intersection validation, WorkOS RBAC user management, and fast responsive landing page.",
     categories: ["Frontend", "Dashboards"],
     tags: ["Remix", "React", "MapTiler", "WorkOS", "Tailwind CSS"],
     links: [{ label: "pluvia.ai", href: "https://pluvia.ai" }],
+    image: "/images/projects/pluvia.png",
+    imageAlt: "Pluvia.ai weather radar platform desktop screenshot",
+    highlight: "Real-time radar",
     featured: true,
   },
   {
-    id: "lets-ev-leasing",
-    title: "Lets EV Leasing B2C Platform",
-    company: "Matrix Gas and Renewables",
-    description:
-      "Built and deployed the consumer website contributing to a 30% lift in lead conversion; led the frontend team and introduced Husky, ESLint, and Prettier.",
-    categories: ["Frontend"],
-    tags: ["React.js", "Redux", "Tailwind CSS", "Firebase Hosting", "AWS"],
-    links: [{ label: "letsevleasing.com", href: "https://letsevleasing.com" }],
-    highlight: "+30% lead conversion",
-    featured: true,
-  },
-  {
-    id: "cng-allocation-dashboard",
-    title: "CNG Gas Allocation & Scheduling Dashboard",
-    company: "Matrix Gas and Renewables",
-    description:
-      "Internal dashboard managing allocation and scheduling across client locations.",
-    categories: ["Dashboards", "Frontend"],
-    tags: ["React.js", "Ant Design", "Docker", "Figma"],
-  },
-  {
-    id: "warehouse-picker-pwa",
-    title: "Warehouse Picker App & Barcode PWA",
-    company: "One Kirana Bazar",
-    description:
-      "React Native Picker app plus Next.js mobile web PWA replacing Excel-based warehouse picking, with a WebAssembly barcode scanner cutting errors by 15%.",
-    categories: ["PWA / Mobile", "Frontend"],
-    tags: ["Next.js", "React Native", "WebAssembly", "PWA", "Firebase"],
-    highlight: "-15% scan errors",
-    featured: true,
-  },
-  {
-    id: "1k-games",
-    title: "1k Premier League & 5ka Punch Games",
-    company: "One Kirana Bazar",
-    description:
-      "Real-time interactive games inside the 1K Shopping App built with Preact and Firestore, boosting engagement by 25%.",
-    categories: ["Full Stack", "PWA / Mobile"],
-    tags: ["Preact", "Firestore", "Node.js", "Figma"],
-    highlight: "+25% engagement",
-  },
-  {
-    id: "ip-management-admin",
-    title: "IP Management Admin Panel",
-    company: "Lakshmi Kumaran & Sridharan",
-    description:
-      "Admin workflow platform for 50+ advocates with AWS S3 CI/CD and Microsoft Office/Outlook web integrations, cutting document processing time by 25% and manual tasks by 20%.",
-    categories: ["Dashboards", "Full Stack"],
-    tags: ["Next.js", "React.js", "Redux", "Ant Design", "AWS"],
-    highlight: "-25% processing time",
-  },
-  {
-    id: "zingbus-portals",
-    title: "Zingbus Booking & Agent Portals",
+    id: "zingbus",
+    title: "Zingbus",
     company: "Zingbus",
+    role: "Software Developer",
     description:
-      "Customer ticket booking and seat selection UI plus agent portal boosting agent efficiency by 15%.",
+      "Consumer ticket booking portal with interactive seat selection, plus an agent portal that boosted agent efficiency by 15%.",
     categories: ["Frontend", "Dashboards"],
-    tags: ["React.js", "Styled Components", "Ant Design", "Google Maps API"],
+    tags: [
+      "React.js",
+      "Redux",
+      "Styled Components",
+      "Ant Design",
+      "Google Maps API",
+    ],
     links: [{ label: "zingbus.com", href: "https://www.zingbus.com" }],
+    image: "/images/projects/zingbus.png",
+    imageAlt: "Zingbus ticket booking portal desktop screenshot",
     highlight: "+15% agent efficiency",
+    featured: true,
   },
   {
-    id: "postcard-vegnonveg",
-    title: "Postcard Resorts & VegNonVeg UI",
+    id: "postcard-resorts",
+    title: "Postcard Resorts",
     company: "Deepspace9 Technologies",
+    role: "Full Stack Developer",
     description:
-      "Built postcardresorts.com from scratch (Laravel, jQuery, SCSS) and improved UI/accessibility on vegnonveg.com.",
+      "Responsive luxury hospitality frontend built from scratch focused on smooth user experience and visual storytelling.",
     categories: ["Frontend", "Full Stack"],
-    tags: ["Laravel", "jQuery", "SCSS", "React.js", "Webpack"],
+    tags: ["Laravel", "jQuery", "SCSS", "MySQL"],
     links: [
       { label: "postcardresorts.com", href: "https://www.postcardresorts.com" },
-      { label: "vegnonveg.com", href: "https://www.vegnonveg.com" },
     ],
-  },
-  {
-    id: "pushpak-flight-ecommerce",
-    title: "PUSHPAK Flight Booking & E-commerce",
-    company: "ABS Solutions",
-    description:
-      "Full-stack flight booking agent site, e-commerce store, and Tally ERP integration (Tally TRP).",
-    categories: ["Full Stack"],
-    tags: ["PHP", "AJAX", "Bootstrap", "MySQL"],
+    image: "/images/projects/postcardresorts.png",
+    imageAlt: "Postcard Resorts luxury hospitality website desktop screenshot",
+    highlight: "Hospitality UI",
+    featured: true,
   },
 ];
 

@@ -11,8 +11,10 @@ function subscribe(callback: () => void) {
   const handleStorage = (event: StorageEvent) => {
     if (event.key === "theme") {
       try {
-        const stored = event.newValue;
-        document.documentElement.classList.toggle("dark", stored !== "light");
+        document.documentElement.classList.toggle(
+          "dark",
+          event.newValue === "dark"
+        );
       } catch {
         // Ignore storage errors
       }
@@ -34,7 +36,7 @@ function getSnapshot(): Theme {
 }
 
 function getServerSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
 export function ThemeToggle() {
@@ -46,7 +48,7 @@ export function ThemeToggle() {
     try {
       localStorage.setItem("theme", next);
     } catch {
-      // Ignore storage errors (e.g., private browsing)
+      // Ignore storage errors
     }
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };
@@ -57,12 +59,21 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+      aria-label={
+        isDark ? "Switch to Day Edition (light mode)" : "Switch to Night Edition (dark mode)"
+      }
+      title={isDark ? "Day Edition" : "Night Edition"}
+      className="group inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-rule px-2.5 font-mono text-[11px] tracking-[0.06em] text-ink-secondary uppercase transition-colors duration-200 hover:border-ink hover:text-ink"
     >
-      <Sun className="h-4 w-4 scale-100 rotate-0 transition-transform duration-200 dark:hidden" />
-      <Moon className="hidden h-4 w-4 scale-100 rotate-0 transition-transform duration-200 dark:block" />
+      <Sun
+        className="h-3.5 w-3.5 dark:hidden"
+        aria-hidden="true"
+      />
+      <Moon
+        className="hidden h-3.5 w-3.5 dark:block"
+        aria-hidden="true"
+      />
+      <span className="hidden sm:inline">{isDark ? "Day" : "Night"}</span>
     </button>
   );
 }

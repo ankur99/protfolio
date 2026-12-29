@@ -5,9 +5,15 @@ import { Check, Copy } from "lucide-react";
 
 interface CopyEmailButtonProps {
   email: string;
+  label?: string;
+  variant?: "default" | "pill";
 }
 
-export function CopyEmailButton({ email }: CopyEmailButtonProps) {
+export function CopyEmailButton({
+  email,
+  label = "Copy email",
+  variant = "pill",
+}: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<number | null>(null);
 
@@ -47,26 +53,55 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
     }
   };
 
+  if (variant === "default") {
+    return (
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-live="polite"
+        data-cursor="COPY"
+        className={`inline-flex cursor-pointer items-center gap-2 border px-4 py-2 font-mono text-[11px] tracking-[0.1em] uppercase transition-colors ${
+          copied
+            ? "border-accent text-accent-text"
+            : "border-rule-strong text-ink hover:border-ink"
+        }`}
+      >
+        {copied ? (
+          <>
+            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{label}</span>
+          </>
+        )}
+      </button>
+    );
+  }
+
   return (
     <button
       type="button"
       onClick={handleCopy}
       aria-live="polite"
-      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
+      data-cursor="COPY"
+      className={`inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] tracking-[0.1em] uppercase transition-all duration-200 ${
         copied
-          ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/40 dark:bg-emerald-400/10 dark:text-emerald-300"
-          : "border-zinc-300 bg-white text-zinc-800 hover:border-zinc-400 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
+          ? "border-accent bg-accent/15 text-accent-text"
+          : "border-rule-strong text-ink-secondary hover:border-ink hover:text-ink"
       }`}
     >
       {copied ? (
         <>
-          <Check className="h-4 w-4" aria-hidden="true" />
-          <span>Copied email</span>
+          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Copied to clipboard</span>
         </>
       ) : (
         <>
-          <Copy className="h-4 w-4" aria-hidden="true" />
-          <span>Copy email</span>
+          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>{label}</span>
         </>
       )}
     </button>
